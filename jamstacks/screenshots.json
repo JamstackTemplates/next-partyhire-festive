@@ -1,0 +1,22 @@
+{
+  "templateId": "next-partyhire-festive",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "c24596daef793a944e819f92e95752d3194fe316e2118c17d43a90af0a79f7fd",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 219123
+    },
+    {
+      "mode": "dark",
+      "sha256": "5a8bf57ea43f7ac7421dc036ec923d4faf9503d33eff10079ce2db9cbd31984b",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 200461
+    }
+  ]
+}

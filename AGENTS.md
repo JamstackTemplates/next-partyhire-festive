@@ -65,6 +65,15 @@ export when changing the embed, base paths or canonical URLs. Check light/dark a
 widths and keyboard links. Add meaningful tests for behavior, including frequent owner edits. Report local checks
 separately from deployments or message delivery. Update README when owner-facing behavior changes.
 
+## File ownership (Jubilee & Jute Event Hire)
+
+- Page prose and composition: `app/page.tsx`, `app/marquees/page.tsx`, `app/furniture/page.tsx`, `app/delivery/page.tsx`, `app/contact/page.tsx`, `app/not-found.tsx`
+- Typed business and catalogue data: `content/business.ts`, `content/marquees.ts`, `content/furniture.ts`, `content/extras.ts`, `content/delivery.ts`, `content/hours.ts`
+- Estimator, validation and `LocalBusiness` JSON-LD: `lib/estimate.ts`, `lib/validation.ts`, `lib/structured-data.ts`
+- Visual tokens, textures and print/motion rules: `app/tailwind.input.css`
+- Bespoke inline SVG artwork: `components/art/icons.tsx`, `components/art/fete-motifs.tsx`, `components/art/hero-scene.tsx`, `components/art/delivery-and-404.tsx`
+- Interactive client components: `components/lawn-plan.tsx`, `components/hire-estimator.tsx`, `components/open-badge.tsx`, `components/jamstacks-support-form.tsx`, `components/copy-email.tsx`, `components/site-link.tsx`
+
 ## Template publishing assets
 
 The entire jamstacks/ folder is source-gallery-only and removable. Customer code, normal tests, builds
@@ -72,3 +81,13 @@ and Pages never import/read it. Keep site.config.json, the form and workflow out
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

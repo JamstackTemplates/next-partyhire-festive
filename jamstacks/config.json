@@ -1,0 +1,19 @@
+{
+  "name": "Jubilee & Jute Event Hire",
+  "description": "A village-fête theme for marquee and party hire: red-and-cream canvas stripes, jute bunting and kraft hire tags, a lawn-plan marquee size comparer, furniture packages laid out as a trestle-table spread, delivery zones and a hire estimate, hire-office hours with an open-now status and a Jamstacks contact component for availability enquiries.",
+  "tech": "next",
+  "type": "partyhire",
+  "style": "festive",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}

@@ -1,16 +1,26 @@
-"use client";
+'use client';
+
 import { useEffect, useState } from 'react';
+import { business } from '../content/business';
 import { openingLabel, type OpeningHours } from '../lib/hours';
 import { site } from '../lib/site';
 
-/** Optional. Neutral static output; browser refreshes in the business zone every minute. */
-export function OpenBadge({ hours }: { hours: readonly OpeningHours[] }) {
-  const [label, setLabel] = useState('See opening hours');
+/** Neutral static output; browser refreshes in the business zone (Europe/London) every minute. */
+export function OpenBadge({
+  hours,
+  staticText = business.hoursStaticCopy,
+}: {
+  hours: readonly OpeningHours[];
+  staticText?: string;
+}) {
+  const [label, setLabel] = useState(staticText);
+
   useEffect(() => {
-    const update = () => setLabel(openingLabel(hours, site.timeZone));
+    const update = () => setLabel(openingLabel(hours, site.timeZone || 'Europe/London'));
     update();
     const timer = setInterval(update, 60_000);
     return () => clearInterval(timer);
   }, [hours]);
+
   return <span>{label}</span>;
 }
