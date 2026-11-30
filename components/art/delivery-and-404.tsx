@@ -2,7 +2,7 @@ import { deliveryZones } from '../../content/delivery';
 import { formatGbp } from '../../lib/estimate';
 
 /**
- * Concentric hand-drawn delivery rings around the Sussex yard barn, with a hire lorry on a lane
+ * Concentric hand-drawn delivery rings around the hire yard barn, with a hire lorry on a lane
  * and zone price tags pinned to each ring.
  */
 export function DeliveryRingsArt({
@@ -24,7 +24,7 @@ export function DeliveryRingsArt({
       viewBox="0 0 512 420"
       className={`w-full h-auto block ${className}`}
       role="img"
-      aria-label="Concentric delivery zones from our yard near Lewes: Zone A 0 to 10 miles, Zone B 10 to 25 miles, Zone C 25 to 40 miles, and Zone D 40 to 60 miles"
+      aria-label="Concentric delivery zones from the hire yard: Zone A 0 to 10 miles, Zone B 10 to 25 miles, Zone C 25 to 40 miles, and Zone D 40 to 60 miles"
     >
       {/* Concentric hand-drawn rings */}
       {rings.map(({ zone, r, fill }) => (
@@ -51,7 +51,7 @@ export function DeliveryRingsArt({
         </g>
       ))}
 
-      {/* Winding Sussex lane across the rings */}
+      {/* Winding lane across the rings */}
       <path
         d="M12 292 Q105 268 188 228 Q260 198 340 245 Q402 276 462 248"
         fill="none"
@@ -68,7 +68,7 @@ export function DeliveryRingsArt({
         strokeDasharray="5 5"
       />
 
-      {/* Yard Barn at centre (near Lewes) */}
+      {/* Yard barn at centre */}
       <g transform="translate(184, 182)">
         <polygon points="26,2 50,18 2,18" fill="var(--accent)" stroke="var(--text)" strokeWidth="2" strokeLinejoin="round" />
         <rect x="6" y="18" width="40" height="24" fill="var(--surface)" stroke="var(--text)" strokeWidth="2" />
@@ -84,7 +84,7 @@ export function DeliveryRingsArt({
         fill="var(--text)"
         style={{ fontFamily: 'var(--font-sans)' }}
       >
-        LEWES YARD
+        HIRE YARD
       </text>
 
       {/* Hire Lorry on the lane */}
@@ -160,7 +160,7 @@ export function DeliveryRingsArt({
 }
 
 /**
- * 404 art: "Blown off the green" — a lone pagoda tumbling over the South Downs with its pegs
+ * 404 art: "Blown off the green" — a lone pagoda tumbling over the hills with its pegs
  * left in the lawn and a startled sheep.
  */
 export function BlownOffTheGreenArt({ className = '' }: { className?: string }) {
@@ -169,11 +169,11 @@ export function BlownOffTheGreenArt({ className = '' }: { className?: string }) 
       viewBox="0 0 760 320"
       className={`w-full h-auto block ${className}`}
       role="img"
-      aria-label="A red-and-cream striped pagoda tent tumbling across the South Downs in the wind, leaving its wooden tent pegs in the lawn beside a startled sheep"
+      aria-label="A red-and-cream striped pagoda tent tumbling across the hills in the wind, leaving its wooden tent pegs in the lawn beside a startled sheep"
     >
       {/* Sky */}
       <rect x="0" y="0" width="760" height="230" fill="var(--sky-top)" />
-      {/* Rolling South Downs */}
+      {/* Rolling hills */}
       <path d="M0 215 Q190 145 390 198 Q570 155 760 185 L760 250 L0 250 Z" fill="var(--hill-far)" stroke="var(--text)" strokeWidth="2" />
       <path d="M0 232 Q240 195 480 228 Q620 205 760 220 L760 320 L0 320 Z" fill="var(--lawn)" stroke="var(--text)" strokeWidth="2" />
       {/* Lawn stripes */}
@@ -211,7 +211,7 @@ export function BlownOffTheGreenArt({ className = '' }: { className?: string }) 
         </g>
       ))}
 
-      {/* Startled Sussex sheep looking up at the flying tent */}
+      {/* Startled sheep looking up at the flying tent */}
       <g transform="translate(212, 236)">
         {/* Legs */}
         <path d="M12 36 V54 M22 38 V54 M44 38 V54 M54 36 V54" stroke="var(--text)" strokeWidth="3.2" strokeLinecap="round" />

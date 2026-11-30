@@ -7,12 +7,12 @@ import {
   HomeLawnSection,
   HomeTimelineSection,
 } from '../components/home-sections';
-import { business } from '../content/business';
+import { business, headline } from '../content/business';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
 export const metadata: Metadata = {
-  title: { absolute: `${business.name} — Marquee & Party Hire across Sussex` },
+  title: { absolute: `${business.name} — Marquee & Party Hire` },
   description: business.metaDescription,
   alternates: { canonical: absoluteUrl('/') },
 };
@@ -32,8 +32,8 @@ export default function HomePage() {
             detail: 'Six footprints from a 5 × 5 m pagoda to a 12 × 24 m frame',
           },
           {
-            label: 'Delivered within 60 miles of Lewes',
-            detail: 'Brighton, Eastbourne, Haywards Heath, Hastings, Chichester & beyond',
+            label: 'Delivery to your venue',
+            detail: business.serviceArea || 'Tell us where your event is and we’ll check delivery',
           },
           {
             label: 'Built & collected by our crew',
@@ -41,14 +41,9 @@ export default function HomePage() {
           },
         ]}
       >
-        <p className="eyebrow">Sussex marquee &amp; party-furniture hire yard</p>
-        <HomeHero.Heading>
-          Canvas up, <em>bunting out.</em>
-        </HomeHero.Heading>
-        <HomeHero.Intro>
-          Marquees, trestle tables and festoon lights for garden weddings, fêtes and big birthdays
-          across Sussex: delivered, built and collected by our own crew.
-        </HomeHero.Intro>
+        <p className="eyebrow">Marquee &amp; party-furniture hire{business.locality && <> · {business.locality}</>}</p>
+        <HomeHero.Heading>{headline}</HomeHero.Heading>
+        <HomeHero.Intro>{business.introduction}</HomeHero.Intro>
         <HomeHero.Actions
           primary="Enquire about your date"
           secondary="Compare marquee sizes"
@@ -100,7 +95,7 @@ export default function HomePage() {
       />
 
       <HomeDeliverySection
-        eyebrow="From our yard near Lewes"
+        eyebrow={business.locality ? 'From our yard near ' + business.locality : 'From our hire yard'}
         heading="What delivery costs"
         intro="One return delivery charge covers Friday drop-off and Monday collection. Marquee build and takedown are always included in the tent price."
         cta="Delivery zones & hire estimate"

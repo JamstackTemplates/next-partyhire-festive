@@ -11,7 +11,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Furniture & extras',
   description:
-    'Trestle tables, round dining tables, dancefloors, chesterfield lounge sets, warm festoon lighting, bunting and heaters for Sussex marquee events.',
+    'Trestle tables, round dining tables, dancefloors, chesterfield lounge sets, warm festoon lighting, bunting and heaters for marquee events.',
   alternates: { canonical: absoluteUrl('/furniture/') },
 };
 

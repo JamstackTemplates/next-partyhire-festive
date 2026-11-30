@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { business, headline } from '../content/business.ts';
 import { deliveryZones, serviceCharges } from '../content/delivery.ts';
 import { extras } from '../content/extras.ts';
 import { furniturePackages } from '../content/furniture.ts';
@@ -17,7 +17,8 @@ import {
 } from '../lib/validation.ts';
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'metaDescription', 'email'] as const) {
+  assert.ok(headline.trim(), 'homepage headline: required');
+  for (const key of ['name', 'introduction', 'metaDescription', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
@@ -115,14 +116,12 @@ test('LocalBusiness JSON-LD derives details, hours, areaServed and offer catalog
   assert.equal(data['@type'], 'LocalBusiness');
   assert.equal(data.name, business.name);
   assert.equal(data.email, business.email);
-  assert.equal(data.telephone, business.phone);
-  assert.equal(
-    data.openingHoursSpecification.length,
-    hireOfficeHours.filter(h => h.opens && h.closes).length,
-  );
-  assert.ok(data.areaServed.includes('Lewes'));
-  assert.ok(data.areaServed.includes('Brighton'));
-  assert.ok(data.areaServed.includes('Chichester'));
+  assert.equal(data.telephone, business.phone || undefined);
+  assert.equal(data.location?.name, business.locality || undefined);
+  const openDays = hireOfficeHours.filter(h => h.opens && h.closes);
+  assert.equal(data.openingHoursSpecification?.length, openDays.length || undefined);
+  const areas = new Set([business.serviceArea, ...deliveryZones.flatMap(zone => zone.exampleTowns)].filter(Boolean));
+  assert.deepEqual(data.areaServed, areas.size ? [...areas] : undefined);
   assert.equal(
     data.hasOfferCatalog.itemListElement.length,
     marquees.length + furniturePackages.length,

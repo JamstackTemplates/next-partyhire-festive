@@ -157,7 +157,7 @@ export function HireEstimator() {
 
               <div className="space-y-1.5">
                 <label htmlFor={zoneSelectId} className="block text-xs font-bold uppercase tracking-wider text-[#E4C99A]">
-                  Delivery zone (from Lewes)
+                  Delivery zone (from the hire yard)
                 </label>
                 <select
                   id={zoneSelectId}

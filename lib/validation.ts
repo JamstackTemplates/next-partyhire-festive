@@ -109,8 +109,8 @@ export function validateDelivery(
     if (!(zone.returnDeliveryGbp > 0)) {
       throw new Error(`deliveryZones [${zone.id}]: returnDeliveryGbp must be positive`);
     }
-    if (!zone.exampleTowns.length || zone.exampleTowns.some(t => !t.trim())) {
-      throw new Error(`deliveryZones [${zone.id}]: exampleTowns must be non-empty`);
+    if (zone.exampleTowns.some(t => !t.trim())) {
+      throw new Error(`deliveryZones [${zone.id}]: exampleTowns must contain non-empty names`);
     }
     expectedFrom = zone.toMiles;
   }

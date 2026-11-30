@@ -5,6 +5,8 @@ import { ContourLines, GrassFringe, LawnDaisies, TentPegCorner } from './art/fet
 import { HireEstimator } from './hire-estimator';
 
 export function DeliveryZonesBand() {
+  const hasExampleTowns = deliveryZones.some(zone => zone.exampleTowns.length > 0);
+
   return (
     <section id="delivery-zones" className="relative isolate bg-canvas-weave border-b-2 border-ink py-14 sm:py-18">
       <ContourLines className="-z-10" />
@@ -28,7 +30,7 @@ export function DeliveryZonesBand() {
                   <th className="py-2 pr-3">Zone</th>
                   <th className="py-2 pr-3">Distance</th>
                   <th className="py-2 pr-3">Return</th>
-                  <th className="py-2">Example towns</th>
+                  {hasExampleTowns && <th className="py-2">Example towns</th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-kraft-ink/25">
@@ -41,7 +43,7 @@ export function DeliveryZonesBand() {
                     <td className="py-3 pr-3 font-woodtype tabular whitespace-nowrap">
                       {formatGbp(zone.returnDeliveryGbp)}
                     </td>
-                    <td className="py-3 text-xs sm:text-sm">{zone.exampleTowns.join(', ')}</td>
+                    {hasExampleTowns && <td className="py-3 text-xs sm:text-sm">{zone.exampleTowns.join(', ')}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -66,7 +68,7 @@ export function WorksTicketBand() {
           <div className="border-b-2 border-dashed border-ink px-6 py-4 bg-stripe flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-muted">
-                Carbon-copy works ticket · Form JJ-04
+                Carbon-copy works ticket
               </p>
               <h2 className="text-2xl sm:text-3xl text-ink mt-0.5">Setup &amp; crew charges</h2>
             </div>

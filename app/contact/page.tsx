@@ -88,7 +88,7 @@ export default function ContactPage() {
 
             {/* Painted field sign below with email, phone, hours and open-now badge */}
             <div className="field-sign-board rounded-sm p-6 space-y-4">
-              <p className="eyebrow">Hire office · {business.locality}</p>
+              <p className="eyebrow">Hire office{business.locality && <> · {business.locality}</>}</p>
 
               <div className="space-y-1.5">
                 <p className="text-xs font-bold uppercase tracking-wider text-muted">Email</p>
@@ -105,23 +105,23 @@ export default function ContactPage() {
                   <p className="text-xs font-bold uppercase tracking-wider text-muted">Phone</p>
                   <a
                     className="text-link text-lg tabular font-bold"
-                    href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                    href={business.phoneHref}
                   >
                     {business.phone}
                   </a>
                 </div>
               ) : null}
 
-              <div className="space-y-2 pt-2 border-t border-line text-sm">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted">
-                  Hire office hours
-                </p>
-                <p className="text-ink font-medium">{business.hoursSummary}</p>
-                <p className="inline-block text-xs font-bold bg-stripe border border-line rounded-sm px-2.5 py-1 text-accent-ink">
-                  <OpenBadge hours={hireOfficeHours} />
-                </p>
-                <p className="text-xs text-muted pt-1">{business.viewingNote}</p>
-              </div>
+              {hireOfficeHours.length > 0 && (
+                <div className="space-y-2 pt-2 border-t border-line text-sm">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted">Hire office hours</p>
+                  <p className="text-ink font-medium">{business.hoursSummary}</p>
+                  <p className="inline-block text-xs font-bold bg-stripe border border-line rounded-sm px-2.5 py-1 text-accent-ink">
+                    <OpenBadge hours={hireOfficeHours} />
+                  </p>
+                </div>
+              )}
+              <p className="text-xs text-muted pt-1">{business.viewingNote}</p>
             </div>
           </aside>
         </div>

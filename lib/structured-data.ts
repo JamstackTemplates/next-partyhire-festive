@@ -8,7 +8,10 @@ import { absoluteUrl } from './paths.ts';
 /** LocalBusiness schema.org JSON-LD derived from typed business, hours, zones and catalogue content. */
 export function businessStructuredData() {
   const url = absoluteUrl('/');
-  const areaServed = Array.from(new Set(deliveryZones.flatMap(zone => zone.exampleTowns)));
+  const areaServed = Array.from(new Set([
+    ...(business.serviceArea ? [business.serviceArea] : []),
+    ...deliveryZones.flatMap(zone => zone.exampleTowns),
+  ]));
 
   const openingHoursSpecification = hireOfficeHours
     .filter(entry => entry.opens && entry.closes)
@@ -49,8 +52,9 @@ export function businessStructuredData() {
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    areaServed,
-    openingHoursSpecification,
+    ...(business.locality ? { location: { '@type': 'Place', name: business.locality } } : {}),
+    ...(areaServed.length ? { areaServed } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Marquee and party furniture hire',

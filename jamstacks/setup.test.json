@@ -1,0 +1,23 @@
+{
+  "domain": "elan-moor-event-hire.example",
+  "values": {
+    "name": "Élan & Moor Event Hire",
+    "description": "Outdoor party rentals for weddings, reunions and community events. Explore tent sizes, seating sets and lighting, then ask for a tailored estimate.",
+    "timeZone": "Europe/Dublin",
+    "headline": "Set the scene. Party on.",
+    "introduction": "Create a place to gather with canvas shelters, dining sets and warm lighting. We bring the kit, set it up at your venue and collect it after the event.",
+    "email": "events@elan-moor-event-hire.example",
+    "phone": "+353 45 555 018",
+    "locality": "Naas, County Kildare",
+    "serviceArea": "Kildare, Dublin & Wicklow",
+    "hours": {
+      "monday": "09:00–16:00",
+      "tuesday": "09:00–16:00",
+      "wednesday": "09:30–18:00",
+      "thursday": "09:30–18:00",
+      "friday": "10:00–15:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

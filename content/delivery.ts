@@ -3,13 +3,13 @@ export interface DeliveryZone {
   id: string;
   /** Short zone label (e.g. "Zone A"). */
   label: string;
-  /** Inclusive lower distance bound in miles from the yard near Lewes. */
+  /** Inclusive lower distance bound in miles from the hire yard. */
   fromMiles: number;
-  /** Upper distance bound in miles from the yard near Lewes. */
+  /** Upper distance bound in miles from the hire yard. */
   toMiles: number;
   /** Single return charge covering drop-off and collection, in GBP including VAT. */
   returnDeliveryGbp: number;
-  /** Representative towns within this delivery ring. */
+  /** Representative towns within this delivery ring, if known. */
   exampleTowns: string[];
 }
 

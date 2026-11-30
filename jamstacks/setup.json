@@ -1,0 +1,321 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your hire business in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "locality": {
+        "type": "string",
+        "title": "Hire yard locality",
+        "maxLength": 100,
+        "description": "Town and region for your hire yard.",
+        "ui": {
+          "placeholder": "Naas, County Kildare"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Delivery area",
+        "maxLength": 100,
+        "description": "The area you serve, such as Yorkshire."
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Hire office hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "content/business.ts": "8f83be043c2cb9f15e53b8b1f70d258be756d30812987481a281764982701230",
+    "content/delivery.ts": "043cf164b7c8c99a53580b9e88ac94113135f5edabb216461d9fdc4c3827b3bb",
+    "content/hours.ts": "185bd9abc3ef2dd3aa380a518a4c3c07d3e572ddd535344762cfe13d86a38f93",
+    "site.config.json": "b446c5ad653353fdb723c0940aa25506d0bae290ca7f9df6c5d7684825fef406"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Canvas up, bunting out.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Marquees, trestle tables and festoon lights for garden weddings, fêtes and big birthdays across Sussex: delivered, built and collected by our own crew.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@next-partyhire-festive.jamstacks.net\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"01632 960418\"",
+      "format": "tsValue"
+    },
+    "locality": {
+      "file": "content/business.ts",
+      "find": "\"Lewes, East Sussex\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Sussex and nearby counties\"",
+      "format": "tsValue"
+    },
+    "hours": {
+      "file": "content/hours.ts",
+      "find": "\"Mo-Fr 08:30–17:30; Sa 09:00–13:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/business.ts",
+      "find": "\"Marquees, trestle tables and festoon lights for garden weddings, fêtes and big birthdays across Sussex: delivered, built and collected by our own crew.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "locality",
+        "serviceArea"
+      ],
+      "replace": "Marquees, trestle tables and festoon lights for garden weddings, fêtes and big birthdays: delivered, built and collected by our own crew."
+    },
+    {
+      "file": "content/delivery.ts",
+      "find": "['Lewes', 'Newhaven', 'Ringmer', 'Seaford']",
+      "whenChanged": [
+        "locality",
+        "serviceArea"
+      ],
+      "replace": "[]"
+    },
+    {
+      "file": "content/delivery.ts",
+      "find": "['Brighton', 'Eastbourne', 'Haywards Heath', 'Uckfield']",
+      "whenChanged": [
+        "locality",
+        "serviceArea"
+      ],
+      "replace": "[]"
+    },
+    {
+      "file": "content/delivery.ts",
+      "find": "['Hastings', 'Worthing', 'Crawley', 'East Grinstead']",
+      "whenChanged": [
+        "locality",
+        "serviceArea"
+      ],
+      "replace": "[]"
+    },
+    {
+      "file": "content/delivery.ts",
+      "find": "['Chichester', 'Tunbridge Wells', 'Horsham', 'Rye']",
+      "whenChanged": [
+        "locality",
+        "serviceArea"
+      ],
+      "replace": "[]"
+    }
+  ]
+}

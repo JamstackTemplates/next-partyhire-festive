@@ -8,12 +8,13 @@ import {
 } from '../../components/delivery-sections';
 import { EnquiryBand } from '../../components/enquiry-band';
 import { PageHead } from '../../components/page-head';
+import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Delivery & setup',
   description:
-    'Sussex delivery zones from our yard near Lewes, crew setup charges, an indicative hire estimator and our Friday-to-Monday build schedule.',
+    'Delivery zones from our hire yard, crew setup charges, an indicative hire estimator and our Friday-to-Monday build schedule.',
   alternates: { canonical: absoluteUrl('/delivery/') },
 };
 
@@ -48,7 +49,7 @@ export default function DeliveryPage() {
             initial: 'S',
             day: 'Saturday',
             crewAction:
-              'You have our yard mobile number on the works ticket in case the Sussex wind shifts and you want advice on side walls.',
+              'Use the contact details on your works ticket if the wind shifts and you want advice on side walls.',
             customerAction:
               'Dress the tables, switch on the festoons at dusk and enjoy your event.',
           },
@@ -79,7 +80,7 @@ export default function DeliveryPage() {
           'Check for buried water pipes, septic tanks or electric cables where pegs will be driven.',
           'Access for a 3.5 t van within 50 m of the pitch keeps delivery straightforward; 50–150 m carries a £45 long-carry fee.',
           'We can’t peg into tarmac; ask about ballast weights for hard ground.',
-          'Yard viewings near Lewes are by appointment only, arranged by reply to an enquiry.',
+          business.viewingNote,
         ]}
       />
 

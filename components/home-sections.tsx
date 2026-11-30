@@ -60,16 +60,19 @@ function HeroRoot({
         </ul>
       </div>
 
-      {/* The South Downs roll down into the lawn band below */}
+      {/* The hillside roll down into the lawn band below */}
       <DownsEdge className="relative -mb-px mt-2" />
     </section>
   );
 }
 
-function HeroHeading({ children }: { children: ReactNode }) {
+function HeroHeading({ children }: { children: string }) {
+  const punctuation = /[,;:.!?]\s+/.exec(children);
+  const splitAt = punctuation ? punctuation.index + 1 : children.lastIndexOf(' ');
+
   return (
-    <h1 className="text-[clamp(2.8rem,7.4vw,5.6rem)] leading-[0.98] text-ink tracking-tight [&_em]:not-italic [&_em]:text-accent [&_em]:block">
-      {children}
+    <h1 className="text-[clamp(2.8rem,7.4vw,5.6rem)] leading-[0.98] wrap-anywhere text-ink tracking-tight [&_em]:not-italic [&_em]:text-accent [&_em]:block">
+      {splitAt > 0 ? <>{children.slice(0, splitAt)}{' '}<em>{children.slice(splitAt).trimStart()}</em></> : children}
     </h1>
   );
 }
@@ -284,7 +287,7 @@ export function HomeDeliverySection({
                 <p className="text-xs font-bold text-kraft-ink/80 mt-0.5 tabular">
                   {zone.fromMiles}–{zone.toMiles} miles
                 </p>
-                <p className="text-xs text-kraft-ink/90 mt-1">{zone.exampleTowns.join(', ')}</p>
+                {zone.exampleTowns.length > 0 && <p className="text-xs text-kraft-ink/90 mt-1">{zone.exampleTowns.join(', ')}</p>}
               </div>
             ))}
           </dl>
@@ -323,20 +326,22 @@ export function HomeClosingSection({
           <h2 className="text-3xl sm:text-4xl text-ink">{heading}</h2>
           <p className="text-muted text-base sm:text-lg max-w-xl mx-auto">{copy}</p>
 
-          <div className="inline-flex flex-wrap items-center justify-center gap-3 bg-stripe border-2 border-line rounded-sm px-4 py-2.5 text-sm font-semibold text-ink">
-            <span>{business.hoursSummary}</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-bold text-accent-ink">
-              <OpenBadge hours={hireOfficeHours} />
-            </span>
-          </div>
+          {hireOfficeHours.length > 0 && (
+            <div className="inline-flex flex-wrap items-center justify-center gap-3 bg-stripe border-2 border-line rounded-sm px-4 py-2.5 text-sm font-semibold text-ink">
+              <span>{business.hoursSummary}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-bold text-accent-ink">
+                <OpenBadge hours={hireOfficeHours} />
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base font-semibold">
             <a className="text-link wrap-anywhere" href={`mailto:${business.email}`}>
               {business.email}
             </a>
             {business.phone ? (
-              <a className="text-link tabular" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
+              <a className="text-link tabular" href={business.phoneHref}>
                 {business.phone}
               </a>
             ) : null}

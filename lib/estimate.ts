@@ -143,7 +143,7 @@ export function calculateHireEstimate(
     lines.push({
       id: `delivery-${zone.id}`,
       label: `Return delivery (${zone.label})`,
-      detail: `${zone.fromMiles}–${zone.toMiles} miles from Lewes`,
+      detail: `${zone.fromMiles}–${zone.toMiles} miles from the hire yard`,
       amountGbp: zone.returnDeliveryGbp,
     });
   }

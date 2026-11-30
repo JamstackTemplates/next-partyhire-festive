@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: business.name,
     title: business.name,
     description: site.description || business.metaDescription,
-    images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — Marquee & party hire across Sussex` }],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — Marquee & party hire` }],
   },
   twitter: {
     card: 'summary_large_image',

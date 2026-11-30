@@ -25,12 +25,12 @@ npm run dev
 | File | Owns |
 | --- | --- |
 | `app/page.tsx`, `app/marquees/page.tsx`, `app/furniture/page.tsx`, `app/delivery/page.tsx`, `app/contact/page.tsx`, `app/not-found.tsx` | Page composition and editable prose (headings, intros, rules, calls to action) |
-| `content/business.ts` | Shared business name, contact email/phone, locality, VAT/disclaimer copy and Contact checklist |
+| `content/business.ts` | Homepage headline and introduction, contact details, yard locality, service area and enquiry wording |
 | `content/marquees.ts` | The six marquees: dimensions, capacities, weekend prices, build hours, clearance, includes and seasonal `availability` / `availabilityNote` |
 | `content/furniture.ts` | Furniture packages: per-10-guests or flat pricing, guest ranges, contents and `pairsWith` marquee IDs |
 | `content/extras.ts` | Add-on lighting, bunting, heaters, chandeliers and ballast weights |
 | `content/delivery.ts` | Delivery zones (0–60 miles from the yard) and crew service charges |
-| `content/hours.ts` | Seven weekday `OpeningHours` records for the hire office (`Europe/London`) |
+| `content/hours.ts` | Hire-office `openingSchedule`, such as `Mo-Fr 08:30–17:30; Sa 09:00–13:00`. Omit closed days or leave it blank to hide hours. |
 | `site.config.json` | Public site name, meta description, hostname, `timeZone` and Jamstacks `siteId`/`cdnUrl` |
 | `lib/estimate.ts` | Indicative hire-estimate calculation, per-10 and per-50 guest rounding and capacity/availability warnings |
 | `lib/validation.ts` | Actionable content validation rules (unique URL-safe IDs, prices, area/capacity ratios, zone contiguity, pairings) |
@@ -46,7 +46,7 @@ npm run dev
 - **Change marquee, package or delivery prices**: edit `priceGbp` in `content/marquees.ts`, `pricing.amountGbp` in `content/furniture.ts`, `priceGbp` in `content/extras.ts`, or `returnDeliveryGbp` in `content/delivery.ts`. Prices are GBP including VAT.
 - **Add or retire an extra**: add or remove an entry in `content/extras.ts` using a unique lowercase kebab-case `id`. Both the Furniture pegboard and the Delivery Hire Estimator read directly from this list.
 - **Replace the hero painting**: swap `public/hero-light.webp` and `public/hero-dark.webp` for two images with identical composition (keep the left third as open sky so the headline stays readable), then update `width`, `height` and the `alt` text in `components/art/hero-scene.tsx`. The page fades both images into the background automatically and shows the night version in dark mode.
-- **Rename the business or change contact details**: update `content/business.ts` and `site.config.json` (`name`, `description`, `domain`). Never put private credentials or business collections into `site.config.json` — the Jamstacks provisioner rewrites it.
+- **Rename the business or change contact details**: edit the name, description and domain in `site.config.json`, and the email and phone in `content/business.ts`. Never put private credentials or business collections into `site.config.json` — the Jamstacks provisioner rewrites it.
 
 ## Fonts and licences
 
@@ -60,14 +60,14 @@ Self-hosted via Fontsource packages bundled at build time (no external font requ
 ```json
 {
   "name": "Jubilee & Jute Event Hire",
-  "description": "Marquee and party furniture hire across Sussex: compare marquee sizes, furniture packages, delivery and setup costs, then enquire about your date.",
+  "description": "Marquee and party furniture hire: compare marquee sizes, furniture packages, delivery and setup costs, then enquire about your date.",
   "domain": "next-partyhire-festive.jamstacks.net",
   "timeZone": "Europe/London",
   "jamstacks": { "siteId": "", "cdnUrl": "https://cdn.jamstacks.net" }
 }
 ```
 
-When `JAMSTACKS_SITE` (or `site.config.json`'s `jamstacks.siteId`) is set, `/contact/` renders `<jamstacks-support-form>` and loads `{cdn}/sites/{siteId}/embed.js` once. Without a site ID, no embed script is loaded and the direct email fallback is shown. The public email and phone are always visible. Navigation to and from `/contact/` uses full-document loads via `SiteLink`.
+When `JAMSTACKS_SITE` (or `site.config.json`'s `jamstacks.siteId`) is set, `/contact/` renders `<jamstacks-support-form>` and loads `{cdn}/sites/{siteId}/embed.js` once. Without a site ID, no embed script is loaded and the direct email fallback is shown. The public email is always visible. A blank phone value hides the phone links. Navigation to and from `/contact/` uses full-document loads via `SiteLink`.
 
 ## Checks and preview
 

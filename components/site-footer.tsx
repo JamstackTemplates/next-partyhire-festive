@@ -22,7 +22,8 @@ export function SiteFooter() {
             <div className="space-y-2.5">
               <p className="font-woodtype text-xl sm:text-2xl text-ink">{business.name}</p>
               <p className="text-sm text-muted max-w-prose">
-                Family-run marquee and party-furniture hire yard {business.locality}. {business.serviceAreaSummary}
+                Marquee and party-furniture hire{business.locality && ' near ' + business.locality}.
+                {business.serviceArea && <> Delivery area: {business.serviceArea}.</>}
               </p>
               <p className="text-xs text-muted">{business.viewingNote}</p>
             </div>
@@ -36,15 +37,19 @@ export function SiteFooter() {
               </p>
               {business.phone ? (
                 <p className="font-semibold tabular">
-                  <a className="text-link" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
+                  <a className="text-link" href={business.phoneHref}>
                     {business.phone}
                   </a>
                 </p>
               ) : null}
-              <p className="text-muted">{business.hoursSummary}</p>
-              <p className="inline-block text-xs font-bold bg-stripe border border-line rounded-sm px-2.5 py-1 text-ink">
-                <OpenBadge hours={hireOfficeHours} />
-              </p>
+              {hireOfficeHours.length > 0 && (
+                <>
+                  <p className="text-muted">{business.hoursSummary}</p>
+                  <p className="inline-block text-xs font-bold bg-stripe border border-line rounded-sm px-2.5 py-1 text-ink">
+                    <OpenBadge hours={hireOfficeHours} />
+                  </p>
+                </>
+              )}
             </div>
 
             <nav aria-label="Footer" className="flex flex-col gap-2 text-sm font-semibold">
